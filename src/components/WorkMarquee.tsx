@@ -5,11 +5,11 @@ const tint: Record<string, string> = Object.fromEntries(
 );
 
 function Tile({ w, hidden }: { w: (typeof works)[number]; hidden?: boolean }) {
-  const color = tint[w.tag] ?? "#d2361c";
+  const color = tint[w.tag] ?? "#3265e2";
   return (
     <figure
       aria-hidden={hidden || undefined}
-      className="group relative mr-4 aspect-[9/14] w-[220px] shrink-0 overflow-hidden rounded-md border border-white/5 bg-panel md:w-[300px]"
+      className="group relative mr-4 aspect-[9/14] w-[220px] shrink-0 overflow-hidden rounded-xl border border-line bg-panel md:w-[300px]"
     >
       {w.src ? (
         <video
@@ -27,12 +27,12 @@ function Tile({ w, hidden }: { w: (typeof works)[number]; hidden?: boolean }) {
         <div
           className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]"
           style={{
-            background: `radial-gradient(80% 60% at 50% 30%, ${color}55 0%, transparent 70%), linear-gradient(180deg, #1c1c1c 0%, #0b0b0b 100%)`,
+            background: `radial-gradient(80% 60% at 50% 30%, ${color}55 0%, transparent 70%), linear-gradient(180deg, #24324d 0%, #101a2c 100%)`,
           }}
         />
       )}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1426]/75 via-transparent to-transparent" />
 
       <span className="pointer-events-none absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/40 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
@@ -44,7 +44,7 @@ function Tile({ w, hidden }: { w: (typeof works)[number]; hidden?: boolean }) {
         <span className="block font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color }}>
           {w.tag}
         </span>
-        <span className="mt-1 block text-[15px] text-ink">{w.title}</span>
+        <span className="mt-1 block text-[15px] text-white">{w.title}</span>
       </figcaption>
     </figure>
   );
@@ -52,19 +52,19 @@ function Tile({ w, hidden }: { w: (typeof works)[number]; hidden?: boolean }) {
 
 export default function WorkMarquee() {
   return (
-    <section id="work" className="relative overflow-hidden bg-[#0b0b0b] py-24 md:py-28">
+    <section id="work" className="relative overflow-hidden bg-panel py-24 md:py-28">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-red">Our Work</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-blue">Our Work</span>
           {/* PLACEHOLDER heading */}
-          <h2 className="glow mt-3 font-serif text-[clamp(2.4rem,4.6vw,3.6rem)] leading-none tracking-[-0.01em]">
-            Fresh off the <em className="text-red">hoist</em>.
+          <h2 className="mt-3 font-sans text-[clamp(2.4rem,4.6vw,3.6rem)] leading-none tracking-[-0.025em]">
+            Fresh off the <span className="text-blue">hoist</span>.
           </h2>
         </div>
         {/* PLACEHOLDER handle */}
         <a
           href="#"
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[13px] text-ink/80 transition-colors hover:border-white/25"
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[13px] text-ink/80 transition-colors hover:border-blue/40"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <rect x="3" y="3" width="18" height="18" rx="5" />

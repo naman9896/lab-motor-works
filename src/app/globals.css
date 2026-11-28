@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #050505;
-  --color-panel: #141414;
-  --color-panel-2: #1b1b1b;
-  --color-line: #262626;
-  --color-ink: #ece7df;
-  --color-muted: #a39e96;
-  --color-dim: #6b6761;
-  --color-red: #d2361c;
-  --color-red-deep: #3a0a04;
+  --color-bg: #ffffff;
+  --color-panel: #f4f6fb;
+  --color-panel-2: #e9eef8;
+  --color-line: #e2e7f0;
+  --color-ink: #16233b;
+  --color-muted: #56627a;
+  --color-dim: #8b94a6;
+  --color-ghost: #cfd4dc;
+  --color-blue: #3265e2;
+  --color-blue-deep: #102c83;
+  --color-blue-soft: #e8eefc;
   --font-sans: var(--font-sans-face);
-  --font-serif: var(--font-serif-face);
   --font-mono: var(--font-mono-face);
 }
 
 html {
-  background: #050505;
-  color-scheme: dark;
+  background: #ffffff;
+  color-scheme: light;
+}
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
 }
 html.lenis,
 html.lenis body {
@@ -30,49 +35,53 @@ html.lenis body {
 body {
   background: var(--color-bg);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-red);
+  background: var(--color-blue);
   color: #fff;
 }
 
-/* Glowing serif headline used across sections */
-.glow {
-  text-shadow:
-    0 0 18px rgba(255, 236, 220, 0.35),
-    0 0 42px rgba(255, 220, 200, 0.12);
-}
-
-/* Faint dotted grid background */
+/* Faint square dot grid (navy on light sections) */
 .dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(22, 35, 59, 0.1) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+/* Same grid in white, for the blue footer */
+.dot-grid-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.1px, transparent 1.4px);
   background-size: 22px 22px;
 }
 
-/* Light pill button (Get In Touch) */
-.btn-light {
+/* Primary pill button (Get In Touch), blue like the reference */
+.btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  border-radius: 8px;
-  background: linear-gradient(#f3efe8, #dcd6cc);
-  color: #141414;
+  gap: 0.6rem;
+  border-radius: 999px;
+  background: var(--color-blue);
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 500;
-  padding: 0.55rem 0.95rem;
+  padding: 0.6rem 1.15rem;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(0, 0, 0, 0.5),
-    0 6px 16px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, filter 0.2s ease;
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(16, 44, 131, 0.25),
+    0 8px 20px -6px rgba(50, 101, 226, 0.55);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
-.btn-light:hover {
-  filter: brightness(1.05);
+.btn-primary:hover {
+  background: #2a58cf;
   transform: translateY(-1px);
+}
+.btn-primary .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fff;
 }
 
 /* Infinite marquee */
@@ -112,7 +121,7 @@ body {
 /* Form fields */
 .field {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
+  background: #fff;
   border: 1px solid var(--color-line);
   border-radius: 10px;
   padding: 0.85rem 1rem;
@@ -125,9 +134,9 @@ body {
   color: var(--color-dim);
 }
 .field:focus {
-  border-color: rgba(210, 54, 28, 0.7);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 4px rgba(210, 54, 28, 0.12);
+  border-color: rgba(50, 101, 226, 0.7);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(50, 101, 226, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

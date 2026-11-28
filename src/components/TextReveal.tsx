@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clients } from "@/lib/data";
@@ -12,10 +12,10 @@ const COPY =
   "We keep Hunter Valley moving, from the first service to the next set of keys. Three trusted names under one roof, so you can focus on the road ahead while we take care of everything else.";
 
 const clientStyles = [
-  "font-serif italic text-[22px] tracking-normal",
+  "font-sans text-[22px] tracking-normal",
   "font-mono text-[13px] tracking-[0.3em] uppercase",
   "font-sans text-[15px] tracking-[0.12em] uppercase font-medium",
-  "font-serif text-[22px]",
+  "font-sans text-[22px]",
   "font-mono text-[18px]",
 ];
 
@@ -44,24 +44,32 @@ export default function TextReveal() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const words = gsap.utils.toArray<HTMLElement>("[data-word]");
+      const chars = gsap.utils.toArray<HTMLElement>("[data-char]");
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) return;
 
-      // Pin the section: the page holds here until every word has lit up,
+      // Pin the section: the page holds here until every letter has been read,
       // then scrolling continues as normal.
       gsap.timeline({
         scrollTrigger: {
           trigger: root.current,
           start: "top top",
-          end: () => `+=${Math.max(window.innerHeight * 1.6, words.length * 34)}`,
+          end: () => `+=${Math.max(window.innerHeight * 1.6, chars.length * 7)}`,
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       })
-        .fromTo(words, { opacity: 0.16 }, { opacity: 1, ease: "none", stagger: 0.1, duration: 0.4 })
+        // Each letter goes grey -> blue -> navy. With the stagger, this leaves a
+        // band of ~8 blue letters at the leading edge and navy text behind it.
+        .set(chars, { color: "#cfd4dc" })
+        .to(chars, {
+          keyframes: { color: ["#cfd4dc", "#3265e2", "#3265e2", "#16233b"], easeEach: "none" },
+          ease: "none",
+          stagger: 0.02,
+          duration: 0.2,
+        })
         .to({}, { duration: 0.6 }); // short hold once fully revealed
     }, root);
     return () => ctx.revert();
@@ -81,12 +89,18 @@ export default function TextReveal() {
       <div className="mx-auto flex max-w-[1120px] flex-1 items-center px-6 pt-20">
         <p
           data-reveal
-          className="text-center font-serif text-[clamp(1.9rem,4.2vw,3.4rem)] leading-[1.14] tracking-[-0.01em] text-ink"
+          className="text-center font-sans text-[clamp(1.9rem,4.2vw,3.4rem)] leading-[1.18] tracking-[-0.025em] text-ghost motion-reduce:text-ink"
         >
           {COPY.split(" ").map((w, i) => (
-            <span key={i} data-word className="inline-block whitespace-pre">
-              {w}{" "}
-            </span>
+            <Fragment key={i}>
+              <span className="inline-block whitespace-nowrap">
+                {w.split("").map((ch, j) => (
+                  <span key={j} data-char>
+                    {ch}
+                  </span>
+                ))}
+              </span>{" "}
+            </Fragment>
           ))}
         </p>
       </div>

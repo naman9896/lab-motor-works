@@ -41,8 +41,8 @@ export default function Services() {
   return (
     <section id="services" ref={root} className="relative bg-bg px-6 pb-24 pt-28 md:pt-36">
       <div className="text-center">
-        <h2 className="glow font-serif text-[clamp(2.4rem,4.6vw,3.6rem)] leading-none tracking-[-0.01em]">
-          <em>With</em> Our Services
+        <h2 className="font-sans text-[clamp(2.4rem,4.6vw,3.6rem)] leading-none tracking-[-0.025em]">
+          With Our Services
         </h2>
         {/* PLACEHOLDER */}
         <p className="mt-5 text-[15px] text-ink/80">
@@ -59,7 +59,7 @@ export default function Services() {
           >
             <div data-fade>
               <span className="text-[15px] text-ink/60">(0{i + 1})</span>
-              <h3 className="glow mt-1.5 text-[clamp(1.6rem,2.3vw,1.95rem)] leading-tight tracking-[-0.01em]">
+              <h3 className="mt-1.5 text-[clamp(1.6rem,2.3vw,1.95rem)] leading-tight tracking-[-0.025em]">
                 {c.name}
               </h3>
               <p className="mt-3 max-w-[300px] text-[14px] leading-relaxed text-muted">{c.tagline}</p>
@@ -67,7 +67,7 @@ export default function Services() {
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-7 inline-flex items-center gap-3 rounded-full border border-white/15 py-2 pl-4 pr-2 text-[14px] text-ink/90 transition-colors hover:border-white/35"
+                className="group mt-7 inline-flex items-center gap-3 rounded-full border border-line bg-white py-2 pl-4 pr-2 text-[14px] text-ink/90 transition-colors hover:border-blue/40"
               >
                 Visit website
                 <span
@@ -91,18 +91,18 @@ export default function Services() {
             <div
               data-fade
               data-media
-              className="relative aspect-[16/9] overflow-hidden rounded-lg bg-[#0d0d0d] ring-1 ring-white/10"
+              className="relative aspect-[16/9] overflow-hidden rounded-xl bg-[#16233b] ring-1 ring-line"
             >
               <div
                 className="absolute -inset-y-[8%] inset-x-0 grid place-items-center"
                 style={{
-                  background: `radial-gradient(70% 90% at 50% 120%, ${c.color}66 0%, transparent 65%), radial-gradient(60% 60% at 85% 0%, ${c.color}22 0%, transparent 70%)`,
+                  background: `radial-gradient(70% 90% at 50% 120%, ${c.color}66 0%, transparent 65%), radial-gradient(60% 60% at 85% 0%, ${c.color}26 0%, transparent 70%)`,
                 }}
               >
                 <img
                   src={c.logo}
                   alt=""
-                  className="h-auto max-h-[60%] w-auto max-w-[70%] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
+                  className="h-auto max-h-[60%] w-auto max-w-[70%] object-contain drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
                 />
               </div>
             </div>

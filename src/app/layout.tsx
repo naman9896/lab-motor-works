@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
+import Loader from "@/components/Loader";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-sans-face", subsets: ["latin"] });
+// DM Sans, matching the reference
+const sans = DM_Sans({ variable: "--font-sans-face", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const mono = Geist_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
-const serif = Newsreader({
-  variable: "--font-serif-face",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   title: "LAB Motor Group",
@@ -21,8 +17,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sans.variable} ${mono.variable} ${serif.variable} antialiased`}>
+      <body className={`${sans.variable} ${mono.variable} antialiased`}>
+        <noscript>
+          <style>{`[data-loader]{display:none!important}`}</style>
+        </noscript>
         <SmoothScroll />
+        <Loader />
         {children}
       </body>
     </html>

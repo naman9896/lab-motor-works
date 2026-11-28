@@ -21,9 +21,9 @@ function frontArt(i: number): React.CSSProperties {
   return {
     background: [
       `url(/logos/lab-white.png) calc(${81 - i * 100}cqw) 50% / 138cqw auto no-repeat`,
-      `repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 22px, rgba(0,0,0,0.09) 22px 23px) 0 100% / 100% 55% no-repeat`,
-      `radial-gradient(70% 90% at 50% 110%, #2a0603 0%, transparent 60%) ${x} 0 / 300cqw 100% no-repeat`,
-      `linear-gradient(180deg, #e3361a 0%, #c02a12 38%, #7a1608 72%, #2b0603 100%)`,
+      `radial-gradient(rgba(255,255,255,0.22) 1.1px, transparent 1.4px) ${x} 0 / 22px 22px`,
+      `radial-gradient(70% 90% at 50% 110%, #0b1f66 0%, transparent 60%) ${x} 0 / 300cqw 100% no-repeat`,
+      `linear-gradient(180deg, #6d94ef 0%, #4271e6 35%, #2857d0 68%, #102c83 100%)`,
     ].join(", "),
   };
 }
@@ -83,9 +83,9 @@ export default function CompanySplit() {
       {/* PLACEHOLDER heading */}
       <h2
         data-split-title
-        className="glow mb-12 text-center font-serif text-[clamp(2rem,3.6vw,2.9rem)] tracking-[-0.01em] text-ink md:mb-14"
+        className="mb-12 text-center font-sans text-[clamp(2rem,3.6vw,2.9rem)] tracking-[-0.025em] text-ink md:mb-14"
       >
-        <em>Where</em> are you headed today?
+        Where are you headed today?
       </h2>
 
       <div
@@ -114,12 +114,12 @@ export default function CompanySplit() {
                 href={c.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="backface-hidden group absolute inset-0 flex flex-col overflow-hidden rounded-[18px] p-6 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] md:p-7"
+                className="backface-hidden group absolute inset-0 flex flex-col overflow-hidden rounded-[18px] p-6 shadow-[0_30px_60px_-24px_rgba(16,44,131,0.45)] md:p-7"
                 style={{
                   transform: "rotateY(180deg)",
                   color: c.ink,
                   background: `linear-gradient(165deg, ${c.color} 0%, ${c.colorDeep} 100%)`,
-                  boxShadow: `inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -20px rgba(0,0,0,0.8)`,
+                  boxShadow: `inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -24px rgba(16,44,131,0.45)`,
                 }}
               >
                 <div
@@ -144,7 +144,7 @@ export default function CompanySplit() {
                   </span>
                 </div>
 
-                <div className="relative mt-6 grid h-[140px] place-items-center rounded-xl bg-black/45 px-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-white/10">
+                <div className="relative mt-6 grid h-[140px] place-items-center rounded-xl bg-black/35 px-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-white/10">
                   <img
                     src={c.logo}
                     alt={`${c.name} logo`}
@@ -153,7 +153,7 @@ export default function CompanySplit() {
                 </div>
 
                 <div className="relative mt-auto">
-                  <h3 className="text-[26px] leading-[1.1] tracking-[-0.01em]">{c.name}</h3>
+                  <h3 className="text-[26px] leading-[1.1] tracking-[-0.025em]">{c.name}</h3>
                   <p className="mt-3 text-[14px] leading-relaxed opacity-80">{c.description}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-[14px] font-medium underline decoration-current/40 underline-offset-4">
                     Visit website

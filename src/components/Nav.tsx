@@ -20,8 +20,8 @@ export default function Nav() {
       <nav
         className={`pointer-events-auto relative w-full transition-all duration-500 ease-out ${
           scrolled
-            ? "max-w-[780px] rounded-xl border border-white/10 bg-[#141414]/90 shadow-[0_10px_40px_rgba(0,0,0,0.5)] backdrop-blur-md"
-            : "max-w-[1400px] rounded-t-xl border border-transparent border-b-white/10 bg-transparent"
+            ? "max-w-[780px] rounded-full border border-line bg-white/85 shadow-[0_10px_40px_-12px_rgba(16,44,131,0.25)] backdrop-blur-md"
+            : "max-w-[1400px] rounded-t-xl border border-transparent bg-transparent"
         }`}
       >
         <div className="flex h-[58px] items-center justify-between px-5 md:px-6">
@@ -43,7 +43,8 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href="#contact" className="btn-light">
+            <a href="#contact" className="btn-primary">
+              <span className="dot" />
               Get In Touch
             </a>
             <button
@@ -51,7 +52,7 @@ export default function Nav() {
               aria-label="Toggle menu"
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 md:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white md:hidden"
             >
               <span className="relative block h-3 w-4">
                 <span
@@ -66,7 +67,7 @@ export default function Nav() {
         </div>
 
         {open && (
-          <ul className="flex flex-col gap-1 border-t border-white/10 bg-[#141414] px-5 py-4 md:hidden rounded-b-xl">
+          <ul className="flex flex-col gap-1 mt-2 rounded-2xl border border-line bg-white px-5 py-4 shadow-[0_10px_40px_-12px_rgba(16,44,131,0.25)] md:hidden">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <a

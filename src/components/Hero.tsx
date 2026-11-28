@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import PixelField from "./PixelField";
+import { onLoaded } from "@/lib/loader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,16 +38,19 @@ export default function Hero() {
   const clock = useSydneyClock();
 
   useEffect(() => {
+    let stopWaiting = () => {};
     const ctx = gsap.context(() => {
-      gsap.from("[data-hero-in]", {
+      // Intro plays once the page loader has lifted away
+      const intro = gsap.from("[data-hero-in]", {
         y: 24,
         opacity: 0,
         filter: "blur(8px)",
         duration: 1.2,
         ease: "power3.out",
         stagger: 0.12,
-        delay: 0.15,
+        paused: true,
       });
+      stopWaiting = onLoaded(() => intro.play());
       gsap.to("[data-hero-content]", {
         yPercent: -18,
         opacity: 0,
@@ -53,71 +58,67 @@ export default function Hero() {
         scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
       });
       gsap.to("[data-hero-glow]", {
-        scale: 1.25,
-        opacity: 0.5,
+        scale: 1.15,
         ease: "none",
         scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
       });
     }, root);
-    return () => ctx.revert();
+    return () => {
+      stopWaiting();
+      ctx.revert();
+    };
   }, []);
 
   return (
     <section id="top" ref={root} className="relative p-2 md:p-3">
-      <div className="relative isolate flex h-[calc(100svh-16px)] min-h-[560px] flex-col overflow-hidden rounded-2xl bg-[#140302] md:h-[calc(100svh-24px)]">
-        {/* Red glow (placeholder for hero visual) */}
+      <div className="relative isolate flex h-[calc(100svh-16px)] min-h-[560px] flex-col overflow-hidden rounded-2xl bg-blue md:h-[calc(100svh-24px)]">
+        {/* White at the top fading into blue, as in the reference */}
         <div
           data-hero-glow
           aria-hidden
-          className="absolute inset-0 -z-10"
+          className="absolute inset-0 -z-20"
           style={{
             background:
-              "radial-gradient(60% 55% at 50% 0%, #c42d13 0%, #8a1a0a 32%, #3d0904 62%, #160302 100%)",
+              "linear-gradient(180deg, #f8fafe 0%, #dfe8fc 12%, #b1cafa 24%, #6d94ef 46%, #4271e6 66%, #3265e2 100%)",
           }}
         />
-        {/* Fine vertical line texture */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 opacity-[0.18] mix-blend-overlay"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(90deg, rgba(0,0,0,0.9) 0 1px, transparent 1px 7px)",
-          }}
-        />
-        {/* Grain */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 opacity-[0.12] mix-blend-soft-light"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          }}
-        />
-        {/* Vignette */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{ background: "radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(0,0,0,0.65) 100%)" }}
-        />
+        {/* Square-dot grid that swells away from the cursor */}
+        <PixelField mode="cursor" fadeTop baseAlpha={0.2} className="absolute inset-0 -z-10 h-full w-full" />
 
-        <div data-hero-content className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+        <div
+          data-hero-content
+          className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end gap-10 px-6 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14"
+        >
           {/* PLACEHOLDER headline + subline */}
-          <h1
+          <div className="max-w-[640px]">
+            <h1
+              data-hero-in
+              className="font-sans text-[clamp(2.6rem,6vw,5rem)] leading-[1.02] tracking-[-0.03em] text-white"
+            >
+              Where every car
+              <br />
+              finds its crew
+            </h1>
+            <p data-hero-in className="mt-6 max-w-sm text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed text-white/90">
+              Three workshops. One standard. Placeholder subline.
+            </p>
+          </div>
+
+          <a
             data-hero-in
-            className="glow font-serif text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] tracking-[-0.01em] text-[#fbe9e2]"
+            href="#contact"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-[14px] font-medium text-blue shadow-[0_10px_30px_-10px_rgba(16,44,131,0.6)] transition-transform hover:-translate-y-0.5"
           >
-            Where every car
-            <br />
-            <em className="font-normal">finds its crew</em>
-          </h1>
-          <p data-hero-in className="mt-5 max-w-md text-[clamp(1rem,1.4vw,1.15rem)] text-[#f3d9d0]/85">
-            Three workshops. One standard. Placeholder subline.
-          </p>
+            Book a service
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden>
+              <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </a>
         </div>
 
-        <div className="flex items-end justify-between px-5 pb-5 text-[13px] text-[#f3d9d0]/70 md:px-7 md:pb-6">
-          <span className="min-w-[80px] tabular-nums">{clock?.time ?? " "}</span>
-          <a href="#about" className="transition-colors hover:text-[#fbe9e2]">
+        <div className="flex items-end justify-between border-t border-white/15 px-5 py-4 text-[13px] text-white/75 md:px-7">
+          <span className="min-w-[80px] tabular-nums">{clock?.time ?? " "}</span>
+          <a href="#about" className="transition-colors hover:text-white">
             Scroll to Explore
           </a>
           <span className="min-w-[80px] text-right">NSW, {clock?.zone ?? "AEST"}</span>

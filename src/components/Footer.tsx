@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { companies, navLinks } from "@/lib/data";
-import LabLogo from "./LabLogo";
+import { companies } from "@/lib/data";
+import PixelField from "./PixelField";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,15 +25,12 @@ const columns = [
     ],
   },
   {
-    title: "Explore",
-    links: navLinks.map((l) => ({ label: l.label, href: l.href })),
-  },
-  {
     title: "Contact",
     links: [
       { label: "(02) 0000 0000", href: "tel:+61200000000" },
       { label: "hello@labmotorgroup.com.au", href: "mailto:hello@labmotorgroup.com.au" },
       { label: "Hunter Valley, NSW", href: "#contact" },
+      { label: "Open Mon–Sat, 8am–5pm", href: "#contact" },
     ],
   },
 ];
@@ -58,181 +55,114 @@ const socials = [
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-
-  // Only play the car video while it's on screen
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    const io = new IntersectionObserver(
-      ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
-      { threshold: 0.15 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      let flashed = false;
-
-      // Double flash when the visitor reaches the bottom
-      const flash = gsap
-        .timeline({ paused: true })
-        .to("[data-video]", { filter: "brightness(2.2) saturate(1.3)", duration: 0.07 })
-        .to("[data-glow]", { opacity: 1, duration: 0.07 }, "<")
-        .to("[data-video]", { filter: "brightness(1) saturate(1)", duration: 0.2 })
-        .to("[data-glow]", { opacity: 0.15, duration: 0.2 }, "<")
-        .to("[data-video]", { filter: "brightness(2.6) saturate(1.3)", duration: 0.07 }, "+=0.08")
-        .to("[data-glow]", { opacity: 1, duration: 0.07 }, "<")
-        .to("[data-video]", { filter: "brightness(1.15) saturate(1.1)", duration: 1, ease: "power2.out" })
-        .to("[data-glow]", { opacity: 0.45, duration: 1.4, ease: "power2.out" }, "<");
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: 0.6,
-            onUpdate: (self) => {
-              if (self.progress > 0.94 && !flashed) {
-                flashed = true;
-                flash.restart();
-              } else if (self.progress < 0.6 && flashed) {
-                flashed = false;
-                flash.pause(0);
-              }
-            },
-          },
-        })
-        // The car "drives" toward the viewer
-        .fromTo("[data-video]", { scale: 0.7, yPercent: -6 }, { scale: 1.08, yPercent: 0, ease: "power1.in" })
-        .fromTo("[data-cta]", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 0.5);
+      gsap.from("[data-foot-in]", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        stagger: 0.08,
+        scrollTrigger: { trigger: root.current, start: "top 75%" },
+      });
+      // Giant wordmark rises into place as the page bottoms out
+      gsap.fromTo(
+        "[data-wordmark]",
+        { yPercent: 35 },
+        {
+          yPercent: 0,
+          ease: "none",
+          scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: 0.6 },
+        },
+      );
     }, root);
     return () => ctx.revert();
   }, []);
 
   return (
-    <footer ref={root} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-bg text-ink">
-      {/* Background: car video */}
-      <video
-        ref={video}
-        data-video
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/video/car-lights-poster.jpg"
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-30 h-[76%] w-full origin-[50%_55%] object-cover object-[50%_45%]"
-        style={{
-          maskImage: "radial-gradient(ellipse 75% 80% at 50% 50%, #000 55%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 75% 80% at 50% 50%, #000 55%, transparent 100%)",
-        }}
-      >
-        <source src="/video/car-lights.webm" type="video/webm" />
-        <source src="/video/car-lights.mp4" type="video/mp4" />
-      </video>
+    <footer
+      ref={root}
+      className="relative isolate overflow-hidden text-white"
+      style={{ background: "linear-gradient(180deg, #3263e0 0%, #2857d0 30%, #1e46b6 62%, #102c83 100%)" }}
+    >
+      {/* Square-dot grid that swells away from the cursor */}
+      <PixelField mode="cursor" baseAlpha={0.2} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
 
-      {/* Red flash glow */}
-      <div
-        data-glow
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20 opacity-0 mix-blend-screen"
-        style={{
-          background:
-            "radial-gradient(26% 24% at 28% 44%, rgba(255,50,20,0.55), transparent 70%), radial-gradient(26% 24% at 72% 44%, rgba(255,50,20,0.55), transparent 70%), radial-gradient(80% 65% at 50% 45%, rgba(150,14,4,0.5), transparent 75%)",
-        }}
-      />
+      <div className="mx-auto max-w-[1400px] px-6 pt-20 md:px-12 md:pt-24">
+        {/* PLACEHOLDER headline */}
+        <h2
+          data-foot-in
+          className="max-w-[760px] font-sans text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.05] tracking-[-0.03em]"
+        >
+          Let&apos;s get you
+          <br />
+          back on the road.
+        </h2>
 
-      {/* Overlay: blends into the page above and keeps the columns readable */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            "linear-gradient(180deg, #050505 0%, rgba(5,5,5,0.45) 18%, rgba(5,5,5,0.1) 38%, rgba(5,5,5,0.05) 58%, rgba(5,5,5,0.85) 74%, #050505 88%)",
-        }}
-      />
-      <div aria-hidden className="dot-grid pointer-events-none absolute inset-0 -z-10 opacity-40" />
-
-      {/* CTA (PLACEHOLDER copy) */}
-      <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col border-x border-white/[0.06]">
-        <div data-cta className="px-6 pb-16 pt-[12vh] text-center">
-          <p className="text-[15px] text-ink/70">Ready when you are</p>
-          <h2 className="glow mt-3 font-serif text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.01em]">
-            Let&apos;s get you <em>back on the road</em>
-          </h2>
-          <a href="#contact" className="btn-light mt-7">
-            Get In Touch
-          </a>
-        </div>
-      </div>
-
-      {/* Full-width rule + columns */}
-      <div className="border-t border-white/[0.08]">
-        <div className="mx-auto max-w-[1240px] border-x border-white/[0.06] px-6 md:px-12">
-          <div className="grid gap-12 pb-10 pt-12 md:grid-cols-[1.3fr_repeat(4,1fr)] md:gap-8">
-            <div className="flex flex-col justify-between gap-10">
-              <a href="#top" aria-label="Back to top">
-                <LabLogo className="h-7 w-auto" />
-              </a>
-              <ul className="flex items-center gap-5">
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} aria-label={s.label} className="text-ink/55 transition-colors hover:text-red">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                        <path d={s.path} />
-                      </svg>
+        <div className="mt-16 grid gap-12 sm:grid-cols-2 md:mt-24 md:grid-cols-4 md:gap-8">
+          {columns.map((col) => (
+            <div key={col.title} data-foot-in>
+              <h3 className="text-[14px] font-semibold">{col.title}</h3>
+              <ul className="mt-5 space-y-3.5">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      {...("external" in l && l.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="break-words text-[15px] text-white/85 transition-colors hover:text-white"
+                    >
+                      {l.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </div>
+          ))}
 
-            {columns.map((col) => (
-              <div key={col.title}>
-                <h3 className="glow text-[14px] font-medium text-ink">{col.title}</h3>
-                <ul className="mt-4 space-y-3">
-                  {col.links.map((l) => (
-                    <li key={l.label}>
-                      <a
-                        href={l.href}
-                        {...("external" in l && l.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="break-words text-[14px] text-muted transition-colors hover:text-ink"
-                      >
-                        {l.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom row */}
-          <div className="flex flex-col items-start gap-5 border-t border-white/[0.06] pb-8 pt-6 text-[13px] text-dim sm:flex-row sm:items-center sm:justify-between">
-            {/* PLACEHOLDER hours */}
-            <span className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[12px] text-ink/75">
-              <span className="h-1.5 w-1.5 rounded-full bg-red shadow-[0_0_8px_rgba(210,54,28,0.9)]" />
-              Open Mon–Sat · 8am–5pm
-            </span>
-            <span>© {new Date().getFullYear()} LAB Motor Group. All rights reserved.</span>
-            <a
-              href="#top"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[12px] text-ink/75 transition-colors hover:border-white/25 hover:text-ink"
-            >
-              Back to top
-              <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden>
-                <path d="M7 13V1M2 6l5-5 5 5" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-            </a>
+          <div data-foot-in>
+            <h3 className="text-[14px] font-semibold">Follow Us</h3>
+            <ul className="mt-5 space-y-3.5">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    className="inline-flex items-center gap-2.5 text-[15px] text-white/85 transition-colors hover:text-white"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                      <path d={s.path} />
+                    </svg>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        {/* Bottom row */}
+        <div className="mt-16 flex flex-col items-start gap-4 text-[13px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} LAB Motor Group. All rights reserved.</span>
+          <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-white">
+            Back to top
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden>
+              <path d="M7 13V1M2 6l5-5 5 5" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      {/* Giant wordmark (text, sized to span the footer width) */}
+      <div aria-hidden className="mt-10 select-none overflow-hidden px-3 md:mt-14 md:px-6">
+        <p
+          data-wordmark
+          className="translate-y-[10%] whitespace-nowrap text-center font-sans text-[12.6vw] font-bold leading-[0.8] tracking-[-0.06em] text-white"
+        >
+          LAB Motor Group
+        </p>
       </div>
     </footer>
   );
